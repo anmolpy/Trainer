@@ -1,0 +1,29 @@
+[
+  {
+    "state": "muscle selection",
+    "text": "Chest Middle\n×\nFind Exercises\nFind Stretches\nLearn More",
+    "links": [
+      "https://www.google.com/search?q=Chest%20Middle%20exercises%20workout",
+      "https://www.google.com/search?q=Chest%20Middle%20stretches%20flexibility",
+      "https://www.google.com/search?q=Chest%20Middle%20muscle%20anatomy%20function"
+    ]
+  },
+  {
+    "state": "adjustment",
+    "text": "Chest Middle\n×\nRecovery Level\n28%\n\nAdjust manually if needed"
+  },
+  {
+    "state": "reset confirmation",
+    "text": "Reset all muscles to 100% recovery?"
+  },
+  {
+    "state": "after reset",
+    "values": [
+      "100"
+    ]
+  },
+  {
+    "state": "share",
+    "text": "Built\nHome\nDemo\nBlog\nDownload\nRecovery Heatmap\n\nTap any muscle to explore\n\nMale\nFemale\nFront\nSide\nBack\n🔥\n⚙️\n↺\n\nTap a muscle to adjust recovery\n\nChest Middle\n×\nFind Exercises\nFind Stretches\nLearn More\nShare\n\nBuilt\n\nDownload\nBlog\nPrivacy\nTerms\nContact\n\n© 2026 Built\n\nShare Your Recovery\n×\n\nSwipe or tap dots to choose template\n\nShare\nSave\nCopy"
+  }
+]

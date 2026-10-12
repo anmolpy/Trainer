@@ -1,0 +1,297 @@
+{
+  "date": "2026-10-12T05:00:01.932Z",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "buttons": [
+    {
+      "text": "Male",
+      "title": "",
+      "box": {
+        "x": 97.5,
+        "y": 373,
+        "width": 78,
+        "height": 44,
+        "top": 373,
+        "right": 175.5,
+        "bottom": 417,
+        "left": 97.5
+      },
+      "background": "rgba(255, 255, 255, 0.15)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "8px",
+      "font": "14px"
+    },
+    {
+      "text": "Female",
+      "title": "",
+      "box": {
+        "x": 179.5,
+        "y": 373,
+        "width": 98,
+        "height": 44,
+        "top": 373,
+        "right": 277.5,
+        "bottom": 417,
+        "left": 179.5
+      },
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgba(255, 255, 255, 0.6)",
+      "radius": "8px",
+      "font": "14px"
+    },
+    {
+      "text": "Front",
+      "title": "",
+      "box": {
+        "x": 66,
+        "y": 439,
+        "width": 83,
+        "height": 44,
+        "top": 439,
+        "right": 149,
+        "bottom": 483,
+        "left": 66
+      },
+      "background": "rgba(255, 255, 255, 0.15)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "8px",
+      "font": "14px"
+    },
+    {
+      "text": "Side",
+      "title": "",
+      "box": {
+        "x": 153,
+        "y": 439,
+        "width": 75,
+        "height": 44,
+        "top": 439,
+        "right": 228,
+        "bottom": 483,
+        "left": 153
+      },
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgba(255, 255, 255, 0.6)",
+      "radius": "8px",
+      "font": "14px"
+    },
+    {
+      "text": "Back",
+      "title": "",
+      "box": {
+        "x": 232,
+        "y": 439,
+        "width": 77,
+        "height": 44,
+        "top": 439,
+        "right": 309,
+        "bottom": 483,
+        "left": 232
+      },
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgba(255, 255, 255, 0.6)",
+      "radius": "8px",
+      "font": "14px"
+    },
+    {
+      "text": "🔥",
+      "title": "Toggle Heatmap",
+      "box": {
+        "x": 111,
+        "y": 890.421875,
+        "width": 40,
+        "height": 40,
+        "top": 890.421875,
+        "right": 151,
+        "bottom": 930.421875,
+        "left": 111
+      },
+      "background": "rgba(255, 255, 255, 0.13)",
+      "color": "rgba(81, 144, 247, 0.973)",
+      "radius": "50%",
+      "font": "18px"
+    },
+    {
+      "text": "⚙️",
+      "title": "Adjust Recovery",
+      "box": {
+        "x": 176,
+        "y": 890.421875,
+        "width": 40,
+        "height": 40,
+        "top": 890.421875,
+        "right": 216,
+        "bottom": 930.421875,
+        "left": 176
+      },
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgba(255, 255, 255, 0.8)",
+      "radius": "50%",
+      "font": "18px"
+    },
+    {
+      "text": "↺",
+      "title": "Reset All",
+      "box": {
+        "x": 224,
+        "y": 890.421875,
+        "width": 40,
+        "height": 40,
+        "top": 890.421875,
+        "right": 264,
+        "bottom": 930.421875,
+        "left": 224
+      },
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgba(255, 255, 255, 0.8)",
+      "radius": "50%",
+      "font": "18px"
+    },
+    {
+      "text": "Share",
+      "title": "",
+      "box": {
+        "x": 140.5,
+        "y": 1032.421875,
+        "width": 94,
+        "height": 40,
+        "top": 1032.421875,
+        "right": 234.5,
+        "bottom": 1072.421875,
+        "left": 140.5
+      },
+      "background": "rgb(255, 107, 53)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "12px",
+      "font": "14px"
+    },
+    {
+      "text": "×",
+      "title": "",
+      "box": {
+        "x": 302,
+        "y": 469,
+        "width": 44,
+        "height": 44,
+        "top": 469,
+        "right": 346,
+        "bottom": 513,
+        "left": 302
+      },
+      "background": "rgba(255, 255, 255, 0.1)",
+      "color": "rgba(255, 255, 255, 0.9)",
+      "radius": "50%",
+      "font": "24px"
+    },
+    {
+      "text": "",
+      "title": "",
+      "box": {
+        "x": 131.89999389648438,
+        "y": 609.4000244140625,
+        "width": 31.20001220703125,
+        "height": 31.199951171875,
+        "top": 609.4000244140625,
+        "right": 163.10000610351562,
+        "bottom": 640.5999755859375,
+        "left": 131.89999389648438
+      },
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "radius": "50%",
+      "font": "13.3333px"
+    },
+    {
+      "text": "",
+      "title": "",
+      "box": {
+        "x": 175.5,
+        "y": 613,
+        "width": 24,
+        "height": 24,
+        "top": 613,
+        "right": 199.5,
+        "bottom": 637,
+        "left": 175.5
+      },
+      "background": "rgba(255, 255, 255, 0.25)",
+      "color": "rgb(0, 0, 0)",
+      "radius": "50%",
+      "font": "13.3333px"
+    },
+    {
+      "text": "",
+      "title": "",
+      "box": {
+        "x": 215.5,
+        "y": 613,
+        "width": 24,
+        "height": 24,
+        "top": 613,
+        "right": 239.5,
+        "bottom": 637,
+        "left": 215.5
+      },
+      "background": "rgba(255, 255, 255, 0.25)",
+      "color": "rgb(0, 0, 0)",
+      "radius": "50%",
+      "font": "13.3333px"
+    },
+    {
+      "text": "Share",
+      "title": "",
+      "box": {
+        "x": 29,
+        "y": 707,
+        "width": 99,
+        "height": 76,
+        "top": 707,
+        "right": 128,
+        "bottom": 783,
+        "left": 29
+      },
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "font": "13px"
+    },
+    {
+      "text": "Save",
+      "title": "",
+      "box": {
+        "x": 138,
+        "y": 707,
+        "width": 99,
+        "height": 76,
+        "top": 707,
+        "right": 237,
+        "bottom": 783,
+        "left": 138
+      },
+      "background": "rgba(255, 255, 255, 0.1)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "font": "13px"
+    },
+    {
+      "text": "Copy",
+      "title": "",
+      "box": {
+        "x": 247,
+        "y": 707,
+        "width": 99,
+        "height": 76,
+        "top": 707,
+        "right": 346,
+        "bottom": 783,
+        "left": 247
+      },
+      "background": "rgba(255, 255, 255, 0.1)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "font": "13px"
+    }
+  ]
+}

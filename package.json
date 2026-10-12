@@ -1,0 +1,20 @@
+{
+  "name": "trainer",
+  "version": "1.0.0",
+  "description": "Headless reference research and original vector asset review for the native Trainer app",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "bash scripts/test.sh",
+    "research": "node scripts/reference-states.mjs",
+    "anatomy": "python3 scripts/anatomy-preview.py && node scripts/capture-anatomy.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "playwright": "1.64.0"
+  },
+  "private": true
+}

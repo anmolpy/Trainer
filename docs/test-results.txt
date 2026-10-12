@@ -1,0 +1,74 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 8] TrainerCore
+[2 / 9] TrainerCore
+[8 / 13] TrainerCoreTests-product
+[14 / 20] TrainerCore
+[16 / 23] TrainerCore
+[20 / 23] TrainerCoreTests-product
+[27 / 29] TrainerCoreTests-test-runner
+[31 / 31] TrainerCoreTests-test-runner
+Build complete! (5.28 secs)
+Test Suite 'All tests' started at 2026-10-12 05:16:52.930
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-10-12 05:16:52.932
+Test Suite 'CoreTests' started at 2026-10-12 05:16:52.932
+Test Case 'CoreTests.testAnatomyHasStableIdentitiesAndValidCommands' started at 2026-10-12 05:16:52.932
+Test Case 'CoreTests.testAnatomyHasStableIdentitiesAndValidCommands' passed (0.002 seconds)
+Test Case 'CoreTests.testCSVQuotesAndFormulaSafety' started at 2026-10-12 05:16:52.933
+Test Case 'CoreTests.testCSVQuotesAndFormulaSafety' passed (0.003 seconds)
+Test Case 'CoreTests.testColdStartIsUnknown' started at 2026-10-12 05:16:52.936
+Test Case 'CoreTests.testColdStartIsUnknown' passed (0.0 seconds)
+Test Case 'CoreTests.testCorruptAndNewerImportsRejected' started at 2026-10-12 05:16:52.937
+Test Case 'CoreTests.testCorruptAndNewerImportsRejected' passed (0.001 seconds)
+Test Case 'CoreTests.testDeadlineSurvivesElapsedTime' started at 2026-10-12 05:16:52.937
+Test Case 'CoreTests.testDeadlineSurvivesElapsedTime' passed (0.0 seconds)
+Test Case 'CoreTests.testDeletionAndEditingRecompute' started at 2026-10-12 05:16:52.938
+Test Case 'CoreTests.testDeletionAndEditingRecompute' passed (0.0 seconds)
+Test Case 'CoreTests.testEMaxExcludesUnsupportedMeasures' started at 2026-10-12 05:16:52.938
+Test Case 'CoreTests.testEMaxExcludesUnsupportedMeasures' passed (0.0 seconds)
+Test Case 'CoreTests.testExportPreservesSubsecondCompletionExactly' started at 2026-10-12 05:16:52.938
+Test Case 'CoreTests.testExportPreservesSubsecondCompletionExactly' passed (0.005 seconds)
+Test Case 'CoreTests.testExposureMonotonicityAndSensitivity' started at 2026-10-12 05:16:52.943
+Test Case 'CoreTests.testExposureMonotonicityAndSensitivity' passed (0.0 seconds)
+Test Case 'CoreTests.testFailedTransactionPreservesOriginalFile' started at 2026-10-12 05:16:52.943
+Test Case 'CoreTests.testFailedTransactionPreservesOriginalFile' passed (0.003 seconds)
+Test Case 'CoreTests.testFinishIsIdempotentAndDraftSurvivesEmptyFinish' started at 2026-10-12 05:16:52.947
+Test Case 'CoreTests.testFinishIsIdempotentAndDraftSurvivesEmptyFinish' passed (0.0 seconds)
+Test Case 'CoreTests.testIndependentImportPreservesBothWorkouts' started at 2026-10-12 05:16:52.947
+Test Case 'CoreTests.testIndependentImportPreservesBothWorkouts' passed (0.001 seconds)
+Test Case 'CoreTests.testInvalidTimestampsRejectedBeforeTimerMath' started at 2026-10-12 05:16:52.948
+Test Case 'CoreTests.testInvalidTimestampsRejectedBeforeTimerMath' passed (0.0 seconds)
+Test Case 'CoreTests.testLatestCheckInCanClearEarlierRestriction' started at 2026-10-12 05:16:52.948
+Test Case 'CoreTests.testLatestCheckInCanClearEarlierRestriction' passed (0.0 seconds)
+Test Case 'CoreTests.testMissingEffortStaysMissingAndFailureAddsExposure' started at 2026-10-12 05:16:52.949
+Test Case 'CoreTests.testMissingEffortStaysMissingAndFailureAddsExposure' passed (0.0 seconds)
+Test Case 'CoreTests.testPainRestrictionOverridesRoutineRanking' started at 2026-10-12 05:16:52.949
+Test Case 'CoreTests.testPainRestrictionOverridesRoutineRanking' passed (0.0 seconds)
+Test Case 'CoreTests.testProgressionUsesConfiguredRangeAndKnownEffort' started at 2026-10-12 05:16:52.949
+Test Case 'CoreTests.testProgressionUsesConfiguredRangeAndKnownEffort' passed (0.0 seconds)
+Test Case 'CoreTests.testRepeatResetsIDsCompletionAndPreservesLoad' started at 2026-10-12 05:16:52.949
+Test Case 'CoreTests.testRepeatResetsIDsCompletionAndPreservesLoad' passed (0.0 seconds)
+Test Case 'CoreTests.testRestorationOfDraftAlsoRestoresDeadline' started at 2026-10-12 05:16:52.950
+Test Case 'CoreTests.testRestorationOfDraftAlsoRestoresDeadline' passed (0.001 seconds)
+Test Case 'CoreTests.testRoutineUsesPreviousLoadButNotEffort' started at 2026-10-12 05:16:52.950
+Test Case 'CoreTests.testRoutineUsesPreviousLoadButNotEffort' passed (0.0 seconds)
+Test Case 'CoreTests.testStaleBackupAndDeleteConflictsDoNotOverwrite' started at 2026-10-12 05:16:52.951
+Test Case 'CoreTests.testStaleBackupAndDeleteConflictsDoNotOverwrite' passed (0.001 seconds)
+Test Case 'CoreTests.testStoreResumeAndFullBackupRestore' started at 2026-10-12 05:16:52.952
+Test Case 'CoreTests.testStoreResumeAndFullBackupRestore' passed (0.006 seconds)
+Test Case 'CoreTests.testTrendMetricsRespectLoadSemantics' started at 2026-10-12 05:16:52.958
+Test Case 'CoreTests.testTrendMetricsRespectLoadSemantics' passed (0.0 seconds)
+Test Case 'CoreTests.testUnitSwitchNeverMutatesCanonicalLoad' started at 2026-10-12 05:16:52.959
+Test Case 'CoreTests.testUnitSwitchNeverMutatesCanonicalLoad' passed (0.0 seconds)
+Test Case 'CoreTests.testWarmupsAndFutureEventsExcluded' started at 2026-10-12 05:16:52.959
+Test Case 'CoreTests.testWarmupsAndFutureEventsExcluded' passed (0.0 seconds)
+Test Suite 'CoreTests' passed at 2026-10-12 05:16:52.959
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.027 (0.027) seconds
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-10-12 05:16:52.959
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.027 (0.027) seconds
+Test Suite 'All tests' passed at 2026-10-12 05:16:52.959
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.027 (0.027) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4 (efd8d65801f569d)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

@@ -1,0 +1,202 @@
+{
+  "recorded": "2026-10-12",
+  "host": "Ubuntu 26.04.1 x86_64",
+  "swift": "6.4.0 Ubuntu 24.04 binary distribution",
+  "xtool": "1.21.0",
+  "xtool_sha256": "e2277e59bb2fda9b487cbc77ad080ea2b0370bb740ac0f02cc42fa28a272d3a5",
+  "node": "22.23.3",
+  "playwright": "1.64.0",
+  "chromium": "156.0.8078.4",
+  "codex": "0.162.1",
+  "apple_sdk": "MISSING; intended Xcode 27 SDK per xtool release docs",
+  "native_deployment_target": "iOS 17",
+  "target_device_user_reported": "iPhone 12 mini / iOS 26.2",
+  "signing": "Free Apple account; not configured on this host",
+  "local_compatibility_packages": [
+    {
+      "package": "fonts-dejavu-core",
+      "version": "2.37-8build1",
+      "sha256": "f4606b12eb41ddf7932d3a1ebc2019f9bbf90d0824943a2dc0c77a00f43019f2"
+    },
+    {
+      "package": "libasound2t64",
+      "version": "1.2.15.3-1ubuntu1.1",
+      "sha256": "96e20cf5c9095ef54ba46fccffea5c01cf2de17a1012c5683a67e43504a6d726"
+    },
+    {
+      "package": "libatk-bridge2.0-0t64",
+      "version": "2.60.4-0ubuntu0.1",
+      "sha256": "c634e1fd25dff5d0ff5384bf3ac9d784725e776448591283cee67deaced29c27"
+    },
+    {
+      "package": "libatk1.0-0t64",
+      "version": "2.60.4-0ubuntu0.1",
+      "sha256": "6308ae8c10599780f0e672a39930c07639523bf3f7406f90ee7dada6acd505a0"
+    },
+    {
+      "package": "libatspi2.0-0t64",
+      "version": "2.60.4-0ubuntu0.1",
+      "sha256": "6db6e1d7d40f15d38ab5ec302463ac502a057560294d9c73ede22998f733fbd8"
+    },
+    {
+      "package": "libavahi-client3",
+      "version": "0.8-18ubuntu1.1",
+      "sha256": "a0677750521663c898d25ddd0566127712ff4803108ec67182330a27fce85774"
+    },
+    {
+      "package": "libavahi-common3",
+      "version": "0.8-18ubuntu1.1",
+      "sha256": "2213977fd25dab90f3566d3163576955eb74dc89954c48ba6e2bd960fdcd45e2"
+    },
+    {
+      "package": "libcairo2",
+      "version": "1.18.4-3",
+      "sha256": "525ab7b5ad6529ea35aa09308ddd1fd2325c85ad70e7483ba66b526d8ee9f7a7"
+    },
+    {
+      "package": "libcups2t64",
+      "version": "2.4.16-1ubuntu1.3",
+      "sha256": "2617a78cbd830310e31813420ea34159347f1121709d2f00c93a87fa666bfcda"
+    },
+    {
+      "package": "libdatrie1",
+      "version": "0.2.14-1",
+      "sha256": "1ba5a9190119370912ec5955c8129cdf2780a098ed6c80e9ecca05cc515bd039"
+    },
+    {
+      "package": "libdrm2",
+      "version": "2.4.131-1",
+      "sha256": "b87e6f715d0795a88b53fbe268004a1acbd0d728da0cc0ab9108aff5ab4e1929"
+    },
+    {
+      "package": "libfontconfig1",
+      "version": "2.17.1-3ubuntu1",
+      "sha256": "72ba4fc43155566b46442b741a6892d5d1f1581ba58cdfd037aabf47ad9080f7"
+    },
+    {
+      "package": "libfreetype6",
+      "version": "2.14.2+dfsg-1ubuntu0.2",
+      "sha256": "6d7d532b7d0c57639deb3b228f1f0d786cf5305d613ef7df9ba76c776a0f8373"
+    },
+    {
+      "package": "libfribidi0",
+      "version": "1.0.16-5",
+      "sha256": "47fb50e96401a46c06d5122cd04cc42316f65530b9f868d2d450576a379d5d34"
+    },
+    {
+      "package": "libgbm1",
+      "version": "26.0.8-1ubuntu0.3",
+      "sha256": "5d2d1eaf0f72c5a2c4aef692e5660c6fa61e46542c4d9cb5593ba8bd020b2eea"
+    },
+    {
+      "package": "libgcc-15-dev",
+      "version": "15.2.0-16ubuntu1",
+      "sha256": "32fa5bde1891f46fd4f422e466c863fb78e834b634e1aa08211c8eea68870af5"
+    },
+    {
+      "package": "libgraphite2-3",
+      "version": "1.3.14-11ubuntu1.1",
+      "sha256": "b4a4fbeb00c8553a20c31874c153cbcd856cfc1dda1c9b8252fa1d9bfbec24fc"
+    },
+    {
+      "package": "libharfbuzz0b",
+      "version": "12.3.2-2",
+      "sha256": "ec93ea39ddeb5a98179b60eab4af234b6c676f1958106645d1f4b19280d4cd09"
+    },
+    {
+      "package": "libicu74",
+      "version": "74.2-1ubuntu3.1",
+      "sha256": "c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8"
+    },
+    {
+      "package": "libnspr4",
+      "version": "2:4.38.2-1ubuntu1",
+      "sha256": "2f28284b35765aaccad1785ab017425e1ca378c395256331f9c662d04335d43f"
+    },
+    {
+      "package": "libnss3",
+      "version": "2:3.120-1ubuntu2.1",
+      "sha256": "27ae6a8dbc2b8b750731c9098abb8750c5d584c79c5a024316d0b3c9bb50971c"
+    },
+    {
+      "package": "libpango-1.0-0",
+      "version": "1.57.0-1",
+      "sha256": "309f30a8ea77e0264a3c8b66811188f5b788fe87b33be3cafd97c8f221235591"
+    },
+    {
+      "package": "libpixman-1-0",
+      "version": "0.46.4-1",
+      "sha256": "55a274db32d4824a1f1a48c42e959fe4293a4e4b545d400d89949cfabe160cc3"
+    },
+    {
+      "package": "libpng16-16t64",
+      "version": "1.6.57-1ubuntu0.1",
+      "sha256": "f24a7f7c0428d74e33ea934696987b7336ec0962f212535185f0493792e7536e"
+    },
+    {
+      "package": "libstdc++-15-dev",
+      "version": "15.2.0-16ubuntu1",
+      "sha256": "9a400597b1db45cf51238c9eb556e211ec092d363cfb7ebebac627750ba56433"
+    },
+    {
+      "package": "libthai0",
+      "version": "0.1.30-1",
+      "sha256": "c06f206be1ef7aa8208110b38945205ebc742dd777cbb39142baa555fe61390a"
+    },
+    {
+      "package": "libxcb-render0",
+      "version": "1.17.0-2ubuntu1",
+      "sha256": "2bdd10dd88c99523a62bfcc2b71b59fdf93ee396e8baf617c76fc3ec38f39bde"
+    },
+    {
+      "package": "libxcb-shm0",
+      "version": "1.17.0-2ubuntu1",
+      "sha256": "e70d52936aabd7a90e9cd8af0f54ca050cde244f8382ffc5524ba65117c199c4"
+    },
+    {
+      "package": "libxcomposite1",
+      "version": "1:0.4.6-1build1",
+      "sha256": "b8557d5aba1e575acfb169f47e798c449c8a5ca05846861f1480724d4cfc5ce3"
+    },
+    {
+      "package": "libxdamage1",
+      "version": "1:1.1.7-1",
+      "sha256": "dd751597c6216105774a93769972d1cb6dad5fd1ba91f090197d7acc85c406cb"
+    },
+    {
+      "package": "libxfixes3",
+      "version": "1:6.0.0-2build2",
+      "sha256": "f3a71f6aa12000480c419e44f3aa5bdca7eb862b720d0307661b4e886db1c5f8"
+    },
+    {
+      "package": "libxi6",
+      "version": "2:1.8.2-2",
+      "sha256": "b975dd89cac8c32a3cf622e1b7f5434db59f37eda87dfee399d0806d9953db0a"
+    },
+    {
+      "package": "libxkbcommon0",
+      "version": "1.13.1-1",
+      "sha256": "7988d2375d10277ab4a54641aa6181accfaf3f5d25e48b050bf42a9583d4f926"
+    },
+    {
+      "package": "libxml2",
+      "version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+    },
+    {
+      "package": "libxrandr2",
+      "version": "2:1.5.4-1build1",
+      "sha256": "d0052315ac1417234777c0872568a86fce4d3a3316c041e5a2200da70f43a855"
+    },
+    {
+      "package": "libxrender1",
+      "version": "1:0.9.12-1build1",
+      "sha256": "60b2f01e8124318e2a11049b82c764fd4c05c21adba11312e93ab116d6594f1e"
+    },
+    {
+      "package": "libxres1",
+      "version": "2:1.2.1-1build2",
+      "sha256": "c7794a754880ef7bde4a73c0257dd48d8e3f387ee1618ba97f8e5cf5cdd7c80f"
+    }
+  ]
+}
