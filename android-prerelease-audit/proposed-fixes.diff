@@ -1,0 +1,39 @@
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -16,5 +16,12 @@
+     }
+     buildFeatures { compose = true }
++    buildTypes {
++        release {
++            isMinifyEnabled = true
++            isShrinkResources = true
++            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
++        }
++    }
+     testOptions { unitTests.isIncludeAndroidResources = true }
+     compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+ }
+diff --git a/android/app/src/main/java/com/trainer/android/SettingsScreen.kt b/android/app/src/main/java/com/trainer/android/SettingsScreen.kt
+--- a/android/app/src/main/java/com/trainer/android/SettingsScreen.kt
++++ b/android/app/src/main/java/com/trainer/android/SettingsScreen.kt
+@@ -52,6 +52,10 @@
+         if (!granted) model.error("Notifications are off. The visible rest timer still works. Enable notifications in Android Settings if desired.")
+     }
+     Page {
+-        Panel { Heading("Local only"); Hint("Your training stays on this device. No account or connection is required. Export backups before uninstalling.") }
++        Panel {
++            Heading("Training data")
++            Hint("Trainer stores your data on this device. Export a backup before uninstalling.")
++            Hint("Exported files are unencrypted. A cloud folder may sync them off this device. Choose a destination you trust.")
++        }
+         status?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
+         Panel {
+@@ -69,6 +73,6 @@
+                 }); Text("Rest timer notifications", Modifier.padding(12.dp))
+             }
+-            Hint("The visible timer uses a saved deadline. Android may delay background alerts while idle. Open Trainer after restarting the phone to reschedule a pending timer.")
++            Hint("Use the on-screen countdown to time your rest. Background alerts can arrive after it ends. After restarting your phone, open Trainer to reschedule any pending alert.")
+         }
+         Panel {
+             Heading("Training plan")

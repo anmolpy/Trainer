@@ -54,6 +54,7 @@ public struct SessionExercise: Codable, Identifiable, Equatable, Sendable {
     }
 }
 public struct Workout: Codable, Identifiable, Equatable, Sendable {
+    public var suggestion: SuggestionRecord?
     public var id = UUID()
     public var name: String
     public var startedAt: Date
@@ -91,6 +92,7 @@ public struct CheckIn: Codable, Identifiable, Equatable, Sendable {
     public init(muscle: Muscle, soreness: Int, readiness: Int, restricted: Bool, sleepHours: Double? = nil, date: Date = .now) { self.muscle = muscle; self.soreness = soreness; self.readiness = readiness; self.restricted = restricted; self.sleepHours = sleepHours; self.date = date }
 }
 public struct Preferences: Codable, Equatable, Sendable {
+    public var training: TrainingPlan?
     public var unit: WeightUnit = .kg
     public var equipment = ["Barbell", "Dumbbell", "Cable", "Machine", "Bodyweight"]
     public var illustration = "Broad"

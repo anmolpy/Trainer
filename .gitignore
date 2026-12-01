@@ -17,3 +17,20 @@ core.*
 
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+supabase/.temp/
+
+!.env.example
+
+# xtool-generated native app bundles
+xtool/
+
+# Android build & audit binaries and local logs
+*.apk
+*.apks
+*.aab
+android/app/release/
+codex-acp-logs/

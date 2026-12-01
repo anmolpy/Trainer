@@ -1,0 +1,6 @@
+exit=0
+GNU readelf (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r1) 2.45
+Copyright (C) 2025 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.

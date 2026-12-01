@@ -1,4 +1,28 @@
+# Current validation — 2026-10-18
+
+The full Trainer app compiles and links for arm64 iPhone with xtool 1.21.0, Swift 6.4 and the iOS 27 SDK. The final unsigned IPA packaging build passed without compiler warnings. `docs/native-build-results.txt` records the final build; `dist/Trainer-unsigned.ipa` passed ZIP integrity checks and contains the expected `com.maili.trainer` bundle, version 0.1.0 (1), minimum iOS 17.0, and a Mach-O arm64 executable. It has no provisioning profile and requires signing before device installation.
+
+30 Linux core tests pass (`docs/test-results.txt`). The backend's 25 tests passed in the preceding live-service integration verification. See [coaching validation](COACHING-VALIDATION.md) for verified Supabase policies, Gemini plan generation and Langfuse response/latency/token/cost records.
+
+The remaining goal checks require a signed app on an iPhone and a reachable HTTPS FastAPI server: editable reps and persistence, real-user signup/signin/session renewal, cloud history upload, ML suggestions and accepting/saving an AI routine. USB pairing now validates, and Trainer was provisioned, signed, installed and verified on the iPhone using the existing primary-laptop certificate. No certificate was revoked. Automatic launch found Trainer but returned a debug-server error; Developer Mode is enabled. Manual launch/runtime interaction remains pending. See `docs/device-install-results.txt` and `docs/SIGNING-REUSE.md`.
+
+| Area | Source | Build / service verification | iPhone verification |
+|---|---|---|---|
+| Core records/recovery/backup | Implemented | 30 Linux tests pass; native core compiles | Pending |
+| Trainer SwiftUI app and coach | Implemented | Native arm64 build and unsigned IPA pass | Pending |
+| Supabase history ownership | Implemented | Live database isolation checks pass | Real-user app round trip pending |
+| ML suggestions | Implemented | Backend tests pass, including timed histories and whole-date holdout | Pending |
+| Gemini plans + Langfuse | Implemented | Real validated plan and priced observation verified | Pending |
+
+## Historical report
+
+The following 2026-10-12 report describes the earlier local-only milestone. Its missing-SDK and build-blocked statements are superseded by the current evidence above.
+
 # Validation report — 2026-10-12
+
+SDK update 2026-10-18: Darwin/iOS 27 SDK installation now succeeds on this server. DeviceProbe builds and links into an unsigned arm64 iPhone app using xtool 1.21.0 + Swift 6.4. Full Trainer compilation and device validation remain unverified. See [setup evidence](SETUP.md#sdk-installation-completed--2026-10-18).
+
+Update 2026-10-18: see [coaching and reps validation](COACHING-VALIDATION.md) for the new changes, 30 passing Swift tests, backend tests and remaining live-service/native checks. The original report below describes the earlier local-only milestone.
 
 ## Status definitions
 

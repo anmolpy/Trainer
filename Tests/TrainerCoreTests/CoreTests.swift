@@ -6,6 +6,78 @@ final class CoreTests: XCTestCase {
         var d = TrainerData(); var set = SetRecord(kg: 60, reps: 8, rir: rir, warmup: warmup); set.completedAt = now
         var w = Workout(name: "A", startedAt: now, exercises: [SessionExercise(exerciseID: Library.exercises[0].id, sets: [set])]); w.finishedAt = now.addingTimeInterval(60); d.workouts = [w]; return d
     }
+    func testRepEditsPersistIndependentlyAcrossSetsAndResume() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = LocalStore(url: folder.appendingPathComponent("trainer.json"))
+        var data = TrainerData()
+        data.active = Workout(exercises: [
+            SessionExercise(exerciseID: data.exercises[0].id),
+            SessionExercise(exerciseID: data.exercises[1].id)
+        ])
+        let edited = try store.transaction(data) { next in
+            next.active?.exercises[0].sets[0].reps = 12
+            next.active?.exercises[0].sets[1].reps = 6
+            next.active?.exercises[1].sets[2].reps = 15
+        }
+        let resumed = try store.load()
+        XCTAssertEqual(resumed.active, edited.active)
+        XCTAssertEqual(resumed.active?.exercises[0].sets.map(\.reps), [12, 6, 8])
+        XCTAssertEqual(resumed.active?.exercises[1].sets.map(\.reps), [8, 8, 15])
+    }
+    func testCoachingPayloadExcludesDraftsAndUnfinishedSets() throws {
+        var data = fixture()
+        data.workouts[0].exercises[0].sets.append(SetRecord(kg: 80, reps: 12))
+        data.active = Workout(name: "Private draft")
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: CoachHistory.encode(data)) as? [String: Any])
+        XCTAssertNil(object["active"])
+        XCTAssertNil(object["preferences"])
+        let workouts = try XCTUnwrap(object["workouts"] as? [[String: Any]])
+        let exercises = try XCTUnwrap(workouts[0]["exercises"] as? [[String: Any]])
+        let sets = try XCTUnwrap(exercises[0]["sets"] as? [[String: Any]])
+        XCTAssertEqual(sets.count, 1)
+        XCTAssertEqual(sets[0]["reps"] as? Int, 8)
+        XCTAssertNotNil(ISO8601DateFormatter().date(from: sets[0]["completed_at"] as? String ?? ""))
+    }
+    func testCoachingPlanStartsEditableUncompletedSetsAndRejectsUnknownIDs() throws {
+        let data = TrainerData()
+        let json = """
+        {"name":"Suggested","explanation":"History","exercises":[{"exercise_id":"\(data.exercises[0].id)","sets":3,"reps":11,"kg":40,"rest_seconds":120,"reason":"Previous sets"}]}
+        """
+        let plan = try JSONDecoder().decode(CoachPlan.self, from: Data(json.utf8))
+        let workout = try plan.workout(data: data)
+        XCTAssertEqual(workout.exercises[0].sets.map(\.reps), [11,11,11])
+        XCTAssertTrue(workout.exercises[0].sets.allSatisfy { $0.completedAt == nil })
+        XCTAssertEqual(Set(workout.exercises[0].sets.map(\.id)).count, 3)
+        var missing = data; missing.exercises = []
+        XCTAssertThrowsError(try plan.workout(data: missing))
+    }
+    func testCoachSessionRefreshTimingAndRotatedPairPersistence() throws {
+        let initial = Data("{\"access_token\":\"first\",\"refresh_token\":\"refresh-first\",\"expires_in\":3600}".utf8)
+        let session = try CoachSession.decodeAuthResponse(initial, projectURL: "https://project.test", apiURL: "https://api.test", at: now)
+        XCTAssertFalse(session.needsRefresh(at: now))
+        XCTAssertFalse(session.needsRefresh(at: now.addingTimeInterval(3539)))
+        XCTAssertTrue(session.needsRefresh(at: now.addingTimeInterval(3540)))
+        XCTAssertTrue(session.matches(projectURL: "https://project.test", apiURL: "https://api.test"))
+        XCTAssertFalse(session.matches(projectURL: "https://different.test", apiURL: "https://api.test"))
+        XCTAssertFalse(session.matches(projectURL: "https://project.test", apiURL: "https://different.test"))
+        let rotated = Data("{\"access_token\":\"second\",\"refresh_token\":\"refresh-second\",\"expires_at\":\(now.timeIntervalSince1970 + 7200)}".utf8)
+        let next = try CoachSession.decodeAuthResponse(rotated, projectURL: session.projectURL, apiURL: session.apiURL, at: now)
+        let persisted = try JSONDecoder().decode(CoachSession.self, from: JSONEncoder().encode(next))
+        XCTAssertEqual(persisted.accessToken, "second")
+        XCTAssertEqual(persisted.refreshToken, "refresh-second")
+        XCTAssertEqual(persisted.expiresAt, now.addingTimeInterval(7200))
+    }
+    func testCoachSessionRejectsIncompleteAndExpiredResponses() throws {
+        for text in [
+            "{\"access_token\":\"a\",\"refresh_token\":\"\",\"expires_in\":3600}",
+            "{\"access_token\":\"a\",\"refresh_token\":\"r\"}",
+            "{\"access_token\":\"a\",\"refresh_token\":\"r\",\"expires_in\":-1}",
+            "{\"access_token\":\"a\",\"refresh_token\":\"r\",\"expires_at\":1}"
+        ] {
+            XCTAssertThrowsError(try CoachSession.decodeAuthResponse(Data(text.utf8), projectURL: "https://project.test", apiURL: "https://api.test", at: now))
+        }
+    }
     func testColdStartIsUnknown() { XCTAssertEqual(Recovery.estimate(.chest, data: TrainerData(), at: now).status, "Unknown") }
     func testExposureMonotonicityAndSensitivity() {
         let d = fixture(); let first = Recovery.estimate(.chest, data: d, at: now); let later = Recovery.estimate(.chest, data: d, at: now.addingTimeInterval(86400))

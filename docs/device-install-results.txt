@@ -1,0 +1,37 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 3] Trainer-App-product
+[3 / 3] Trainer-App-product
+Build complete! (1.92 secs)
+Planning...
+Waiting for device to be connected...
+Installing to device: [paired iPhone]
+
+[Unpacking app] ...
+[Unpacking app] 100%
+[Preparing device]   0%
+[Preparing device]  50%
+[Preparing device] 100%
+[Provisioning]   0%
+[Provisioning]  33%
+[Provisioning]  66%
+[Provisioning] 100%
+[Signing]   0%
+[Signing]
+[Signing] 100%
+[Packaging] ...
+[Packaging] 100%
+[Connecting]   0%
+[Connecting]  33%
+[Connecting]  66%
+[Connecting]  83%
+[Connecting] 100%
+[Installing]   0%
+[Installing]  23%
+[Installing]  47%
+[Installing]  71%
+[Installing]  95%
+[Installing] 100%
+[Verifying]   0%
+[Verifying]  90%
+[Verifying] 100%

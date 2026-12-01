@@ -12,6 +12,7 @@ struct WorkoutHub: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         SectionHeading(title: "Time to train", subtitle: "Your plan. Your pace.")
+                        NextSessionCard()
                         PrimaryButton(title: "Start empty workout") { model.start(Workout()) }
                         if let last = model.data.workouts.sorted(by: { $0.startedAt > $1.startedAt }).first {
                             Button { model.start(last.repeated()) } label: { Label("Repeat \(last.name)", systemImage: "arrow.clockwise").frame(maxWidth: .infinity, minHeight: 50) }.buttonStyle(.bordered)
@@ -28,6 +29,7 @@ struct WorkoutHub: View {
                 }.background(Theme.canvas).navigationTitle("Workout")
             }
         }
+        .onAppear { model.refreshSuggestion() }
         .sheet(item: $routine) { RoutineEditor(routine: $0) }
         .sheet(isPresented: $newRoutine) { RoutineEditor(routine: Routine(name: "New routine", exercises: [])) }
     }
@@ -165,7 +167,7 @@ struct SetRow: View {
                 }
                 VStack(alignment: .leading) {
                     Text(exercise.kind == .timed ? "Seconds" : "Reps").font(.caption2).foregroundStyle(Theme.muted)
-                    TextField("Value", value: Binding<Int>(get: { exercise.kind == .timed ? set.seconds ?? 0 : set.reps }, set: { value in update { if exercise.kind == .timed { $0.seconds = value } else { $0.reps = value } } }), format: .number).keyboardType(.numberPad).textFieldStyle(.roundedBorder).frame(minHeight: 44).accessibilityLabel("Set \(number) \(exercise.kind == .timed ? "seconds" : "repetitions")")
+                    SetCountField(value: Binding(get: { exercise.kind == .timed ? set.seconds ?? 0 : set.reps }, set: { value in update { if exercise.kind == .timed { $0.seconds = value } else { $0.reps = value } } }), maximum: exercise.kind == .timed ? 86400 : 10000).keyboardType(.numberPad).textFieldStyle(.roundedBorder).frame(minHeight: 44).accessibilityLabel("Set \(number) \(exercise.kind == .timed ? "seconds" : "repetitions")")
                 }
                 Button(action: onComplete) { Image(systemName: set.completedAt == nil ? "checkmark" : "arrow.uturn.backward").font(.headline).frame(width: 48, height: 48).foregroundStyle(set.completedAt == nil ? Theme.canvas : Color.mint).background(set.completedAt == nil ? Theme.orange : Color.mint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12)) }.accessibilityLabel(set.completedAt == nil ? "Complete set \(number)" : "Undo completion of set \(number)")
             }
@@ -184,5 +186,29 @@ struct SetRow: View {
         if exercise.kind == .timed { return "Previous: \(p.seconds ?? 0)s" }
         let load = p.kg.map { model.data.preferences.unit.fromKG($0).formatted(.number.precision(.fractionLength(0...1))) } ?? "BW"
         return "Previous: \(load) × \(p.reps)"
+    }
+}
+
+// Keep an empty draft while typing; valid edits reach persistence immediately,
+// including when the completion button is tapped before dismissing the keyboard.
+struct SetCountField: View {
+    @Binding var value: Int
+    var maximum: Int
+    @State private var draft = ""
+    @FocusState private var focused: Bool
+    var body: some View {
+        TextField("Value", text: Binding(get: { draft }, set: { text in
+            guard text.isEmpty || (text.allSatisfy { $0.isASCII && $0.isNumber } && Int(text).map { (0...maximum).contains($0) } == true) else { return }
+            draft = text
+            value = Int(text) ?? 0
+        }))
+        .focused($focused)
+        .onAppear { draft = String(value) }
+        .onChange(of: value) { _, newValue in
+            if !focused { draft = String(newValue) }
+        }
+        .onChange(of: focused) { _, editing in
+            if !editing { draft = String(value) }
+        }
     }
 }

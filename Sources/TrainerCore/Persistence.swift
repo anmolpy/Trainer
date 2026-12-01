@@ -22,6 +22,9 @@ public enum Backup {
             guard value.timeIntervalSince1970.isFinite, (0...4_102_444_800).contains(value.timeIntervalSince1970) else { throw DataError.invalid("Timestamp is outside the supported 1970–2100 range.") }
         }
         if let deadline = data.restDeadline { try date(deadline) }
+        if let plan = data.preferences.training {
+            guard ["General fitness", "Strength", "Endurance"].contains(plan.goal), (15...120).contains(plan.minutes), (1...7).contains(plan.sessionsPerWeek) else { throw DataError.invalid("Invalid training preferences.") }
+        }
         let exerciseIDs = Set(data.exercises.map(\.id))
         for e in data.exercises { guard !e.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, e.name.count <= 200, Set(e.primary).isDisjoint(with: e.secondary) else { throw DataError.invalid("Invalid exercise definition.") } }
         func items(_ items: [SessionExercise]) throws {
@@ -40,6 +43,16 @@ public enum Backup {
             try date(workout.startedAt)
             if let end = workout.finishedAt { try date(end); guard end >= workout.startedAt else { throw DataError.invalid("Workout ends before it starts.") } }
             try items(workout.exercises)
+            if let suggestion = workout.suggestion {
+                try date(suggestion.createdAt)
+                try unique(suggestion.targets.map(\.id), "suggested set")
+                for target in suggestion.targets {
+                    guard exerciseIDs.contains(target.exerciseID), (1...10000).contains(target.target), target.samples >= 0, target.evaluatedSets >= 0,
+                          target.kg.map({ $0.isFinite && (0...10000).contains($0) }) ?? true,
+                          target.learnedMAE.map({ $0.isFinite && $0 >= 0 }) ?? true,
+                          target.baselineMAE.map({ $0.isFinite && $0 >= 0 }) ?? true else { throw DataError.invalid("Invalid saved prediction.") }
+                }
+            }
         }
         guard data.workouts.allSatisfy({ $0.finishedAt != nil && !data.deletedWorkoutIDs.contains($0.id) }), data.active?.finishedAt == nil, !data.workouts.contains(where: { $0.id == data.active?.id }) else { throw DataError.invalid("Conflicting active, finished, or deleted workout state.") }
         for check in data.checkIns { try date(check.date); guard (0...4).contains(check.soreness), (1...5).contains(check.readiness), check.sleepHours.map({ $0.isFinite && (0...24).contains($0) }) ?? true else { throw DataError.invalid("Invalid check-in values.") } }

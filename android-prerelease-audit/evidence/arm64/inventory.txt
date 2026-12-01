@@ -1,0 +1,6 @@
+AAB SHA-256: 32aee17f6f4141abc14ba6f4183726d6594336dc8850529eaf44cbc52dc4c32e
+bundletool: 1.18.1; synthetic arm64-v8a-only API 36 device; local APK test signing.
+splits/base-arm64_v8a.apk: ['lib/arm64-v8a/libandroidx.graphics.path.so']
+splits/base-en.apk: []
+splits/base-master.apk: []
+splits/base-xxhdpi.apk: []

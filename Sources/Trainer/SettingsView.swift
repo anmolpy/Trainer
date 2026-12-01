@@ -27,6 +27,14 @@ struct SettingsView: View {
                     Form { ForEach(["Barbell", "Dumbbell", "Cable", "Machine", "Bodyweight"], id: \.self) { equipment in Toggle(equipment, isOn: Binding(get: { model.data.preferences.equipment.contains(equipment) }, set: { value in model.edit { data in if value { data.preferences.equipment.append(equipment) } else { data.preferences.equipment.removeAll { $0 == equipment } } } })) } }.navigationTitle("Equipment")
                 }
             }
+            Section("Training preferences") {
+                Picker("Goal", selection: Binding(get: { model.data.preferences.training?.goal ?? "General fitness" }, set: { value in model.edit { if $0.preferences.training == nil { $0.preferences.training = TrainingPlan() }; $0.preferences.training?.goal = value } })) {
+                    ForEach(["General fitness", "Strength", "Endurance"], id: \.self) { Text($0) }
+                }
+                Stepper("Session time: \(model.data.preferences.training?.minutes ?? 45) minutes", value: Binding(get: { model.data.preferences.training?.minutes ?? 45 }, set: { value in model.edit { if $0.preferences.training == nil { $0.preferences.training = TrainingPlan() }; $0.preferences.training?.minutes = value } }), in: 15...120, step: 5)
+                Stepper("Sessions per week: \(model.data.preferences.training?.sessionsPerWeek ?? 3)", value: Binding(get: { model.data.preferences.training?.sessionsPerWeek ?? 3 }, set: { value in model.edit { if $0.preferences.training == nil { $0.preferences.training = TrainingPlan() }; $0.preferences.training?.sessionsPerWeek = value } }), in: 1...7)
+                Text("Time limits planned sets using rest targets plus 45 seconds per set. Frequency favours spacing repeated routines. Goals set starter reps; recorded performance takes precedence.").font(.footnote)
+            }
             Section("Exercise library") { NavigationLink("Manage custom exercises") { CustomLibraryView() } }
             Section("Rest alerts") {
                 if model.data.preferences.notifications { Button("Disable timer notifications") { model.edit { $0.preferences.notifications = false }; model.cancelNotification() } }
@@ -34,8 +42,8 @@ struct SettingsView: View {
                 Text("Timers use saved deadlines and remain correct after locking. Audible alerts depend on iPhone notification and Focus settings.").font(.footnote)
             }
             Section("Your data") {
-                Label("Local only", systemImage: "iphone")
-                Text("Stored on this iPhone. Cloud sync is not connected or implemented in this build.").font(.footnote)
+                Label("Saved on this iPhone", systemImage: "iphone")
+                Text("Your workouts, routines and check-ins are stored on this iPhone.").font(.footnote)
                 Button(model.loadFailed ? "Export unreadable original for recovery" : "Export full JSON backup") { export(csv: false) }
                 Button("Export workout CSV") { export(csv: true) }.disabled(model.loadFailed)
                 Button("Import JSON backup") { importing = true }

@@ -1,0 +1,16 @@
+Source private_key_header: 0 files; locations=[]
+APK private_key_header: 0 entries; locations=[]
+Android git history private_key_header: 0 matches; patch bytes examined=0
+Source recognizable_token: 0 files; locations=[]
+APK recognizable_token: 0 entries; locations=[]
+Android git history recognizable_token: 0 matches; patch bytes examined=0
+Source jwt_form: 0 files; locations=[]
+APK jwt_form: 0 entries; locations=[]
+Android git history jwt_form: 0 matches; patch bytes examined=0
+network_or_webview: []
+crypto_or_dynamic_loading: []
+logging_or_clipboard: []
+billing_or_cloud_sdk: []
+privacy_policy_surface: []
+Pre-existing result core/TEST-com.trainer.core.CoreTest.xml: tests=21, failures=0, errors=0, skipped=0. No artifact linkage claimed.
+Pre-existing result app/TEST-com.trainer.android.WorkoutFlowTest.xml: tests=1, failures=0, errors=0, skipped=0. No artifact linkage claimed.

@@ -1,0 +1,14 @@
+[Unit]
+Description=Trainer FastAPI workout coach
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/ABSOLUTE/PATH/Trainer/backend
+ExecStart=/ABSOLUTE/PATH/Trainer/backend/.venv/bin/python -m uvicorn trainer.main:app --host 127.0.0.1 --port 8000
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -43,20 +43,15 @@ struct TodayView: View {
                     }
                     HStack(spacing: 12) { legend("Unknown", .gray); legend("Low", .teal); legend("Moderate", .yellow); legend("High", Theme.orange) }
                 }
-                let recommendation = Guidance.recommendation(data: model.data)
-                Card {
-                    Label("YOUR NEXT SESSION", systemImage: "sparkle").font(.caption.bold()).foregroundStyle(Theme.orange)
-                    Text(model.data.active?.name ?? recommendation.routine?.name ?? "Your choice today").font(.title2.bold())
-                    Text(recommendation.reason).font(.subheadline).foregroundStyle(Theme.muted)
-                    Button("Choose another workout", action: openWorkout).frame(maxWidth: .infinity, minHeight: 44)
-                }
+                NextSessionCard()
                 Text("Recovery estimates are not measurements of tissue repair. Your symptoms and performance provide context the log cannot capture.").font(.footnote).foregroundStyle(Theme.muted)
             }.padding(16)
         }.background(Theme.canvas).navigationTitle("Trainer").navigationBarTitleDisplayMode(.inline)
+            .onAppear { model.refreshSuggestion() }
             .safeAreaInset(edge: .bottom) {
                 PrimaryButton(title: model.data.active != nil ? "Resume workout" : "Start session") {
-                    if model.data.active == nil { let recommendation = Guidance.recommendation(data: model.data); model.start(recommendation.routine.map { Sessions.start($0, data: model.data) } ?? Workout()) }; openWorkout()
-                }.padding(.horizontal, 16).padding(.vertical, 8).background(Theme.canvas)
+                    if model.data.active == nil { model.startSuggested() }; openWorkout()
+                }.disabled(model.data.active == nil && model.nextSession == nil).padding(.horizontal, 16).padding(.vertical, 8).background(Theme.canvas)
             }
             .sheet(item: $selected) { MuscleDetail(muscle: $0) }
     }

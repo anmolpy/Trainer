@@ -39,6 +39,7 @@ struct HistoryEditor: View {
                     TextField("Notes", text: $workout.notes, axis: .vertical)
                     Text("Changing the start date shifts completed-set timestamps by the same interval when saved.").font(.footnote)
                 }
+                SuggestionResults(workout: workout, data: model.data)
                 ForEach($workout.exercises) { $item in
                     Section(model.data.exercise(item.exerciseID)?.name ?? "Exercise") {
                         ForEach($item.sets) { $set in

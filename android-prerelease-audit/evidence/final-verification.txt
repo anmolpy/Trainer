@@ -1,0 +1,6 @@
+Re-verified original and copy hash, no AAB, APK debug/test flags and signer, x86-64-only native content, untracked source and distinct output APK, missing in-app policy, findings parity, and dry-run patch checks.
+Privacy policy URL status taken from the supplied brief.
+core:test: tests=21, failures=0, errors=0, skipped=0
+app:testDebugUnitTest: tests=1, failures=0, errors=0, skipped=0
+app:testReleaseUnitTest: tests=1, failures=0, errors=0, skipped=0
+Saved text evidence passed the path and recognizable-secret pattern review.

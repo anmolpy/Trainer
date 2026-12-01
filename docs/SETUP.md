@@ -93,3 +93,34 @@ scripts/research-env.sh scripts/capture-anatomy.mjs
 Playwright is Microsoft's maintained headless browser library. It is pinned and actually used. Codex's [MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) confirms CLI support, but no global MCP server is needed to drive this project's reproducible scripts. Figma was not added: no shared design file exists and authentication/plan limits would not help the native build gate. Apple framework docs and a physical-device checklist cover native review; browser rendering never counts as native validation.
 
 `bash scripts/handoff.sh` creates an allowlisted source archive under `dist/`, excluding caches, downloaded SDKs, credentials, provisioning profiles, and local tool binaries. Transfer the archive, extract it, then set up tools and authentication separately on Kali. `docs/VALIDATION.md` is the authoritative status report.
+
+
+## Local machine check — 2026-10-18
+
+Verified Swift 6.4 and xtool 1.21.0. The project-local AppImage was also installed for this user at `~/.local/bin/xtool`; its runtime and isolated libxml2/ICU compatibility libraries live in `~/.local/share/xtool`. `scripts/install-xtool-user.sh` reproduces this from the project's existing tool download. `usbmuxd` is installed. `xtool devices --usb --no-wait` found no connected phone.
+
+No Darwin SDK is installed. Searches of the home directory and the normal `/opt`, `/mnt`, and `/media` locations found no Xcode archive, `.xtoolsdk` bundle or Apple SDK metadata. Apple's archive endpoint redirects unauthenticated downloads to its sign-in page. Obtain Xcode 27 from [Apple Developer Downloads](https://developer.apple.com/download/all/?q=Xcode) using your Apple login, or copy your existing Apple-downloaded archive / built SDK from the primary Linux machine. The [official xtool Linux instructions](https://xtool.sh/documentation/xtool/installation-linux/) describe the same archive requirement; a Mac is not needed for extraction or compilation.
+
+Then run:
+
+```bash
+scripts/install-sdk.sh /absolute/path/to/Xcode_27.xip
+scripts/native-build.sh
+```
+
+The SDK installer wrapper also accepts `Xcode.app` or `darwin.xtoolsdk`. It extracts onto the home filesystem because `/tmp` here is only a 5.6 GB RAM-backed filesystem. The home filesystem currently has about 95 GB free. The script installs the SDK and checks both xtool status and Swift's SDK list; it does not perform Apple login or device signing.
+
+Additional setup attempt, 2026-10-18: downloaded Ubuntu `libimobiledevice-utils` 1.4.0 and `unzip` 6.0 packages using `apt-get download`, then extracted them under `~/.local/share/xtool/deps` without system/root changes. Their commands are linked into `~/.local/bin`; `ideviceinfo --version` and `unzip -v` work. Device enumeration currently cannot retrieve a device list, so USB deployment has not been verified. The official Xcode 27 archive request returned HTTP 200 HTML at Apple's sign-in host rather than the required `xar!` archive header; no invalid archive was saved. SDK status remains `Not installed` until an authenticated Apple archive or existing `.xtoolsdk` bundle is provided.
+
+
+## SDK installation completed — 2026-10-18
+
+`~/Downloads/Xcode_27.xip` was supplied and its XAR header / advertised file bounds verified. `scripts/install-sdk.sh ~/Downloads/Xcode_27.xip` completed successfully. xtool reports a normal Darwin SDK at `~/.swiftpm/swift-sdks/darwin.artifactbundle`, version `epoch=3,darwinTools=1.1.0,oam=1.3.0`; Swift lists `darwin`. Installed platform SDKs include iPhoneOS27.0, iPhoneSimulator27.0 and MacOSX27.0.
+
+An unsigned `xtool dev build` in `milestones/DeviceProbe` passed in 16.84 seconds and produced `milestones/DeviceProbe/xtool/DeviceProbe.app`. Its executable is Mach-O arm64. This verifies Linux-to-iPhone compilation and linking with SwiftUI and UserNotifications. It does not verify signing, iPhone installation or runtime behavior. The full Trainer app was not built as part of this SDK installation request; the broader app goal remains paused. Earlier missing-SDK notes above are historical.
+
+
+Full-app build verification — 2026-10-18: `scripts/native-build.sh --ipa` now passes for Trainer. The first packaging attempt identified the missing `zip` command; Ubuntu `zip` 3.0 was installed rootlessly under `~/.local/share/xtool/deps` with a `~/.local/bin/zip` link. Final native compilation/packaging is warning-free. The unsigned output is copied to `dist/Trainer-unsigned.ipa` with a SHA-256 sidecar. It is not provisioned for installation. Run `scripts/install.sh` from the source tree on a Linux host with your Apple signing setup and paired iPhone to build/sign/install through xtool.
+
+
+xtool authentication update — 2026-10-18: upgraded both the user-local command and project AppImage to xtool 1.22.2, the latest official release at verification time. SHA-256 matches the GitHub release asset: `e3176cdf861f58b7f135c755c7bfaec92d0568ef826027b4e5e3d82b3219ddfe`. The bootstrap pin and toolchain record now match. The existing Darwin SDK is recognized without reinstalling. Version 1.21.0 copies were retained locally for rollback. Release 1.22.2 fixes Apple ID login fingerprint/client-info issues and requires a fresh Apple ID login; run `xtool auth` interactively. See [official release notes](https://github.com/xtool-org/xtool/releases/tag/1.22.2).

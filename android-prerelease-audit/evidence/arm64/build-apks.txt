@@ -1,0 +1,2 @@
+exit=0
+INFO: The APKs will be signed with the debug keystore found at '<user-home>\.android\debug.keystore'.

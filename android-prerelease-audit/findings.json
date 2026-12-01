@@ -1,0 +1,98 @@
+{
+  "verdict": "NO-GO",
+  "date": "2026-11-26",
+  "artifactSha256": "0d8b302b8e7739cabc8eaa214e241cc58b1e4df909ea527025ec8cf6f785ab69",
+  "findings": [
+    {
+      "id": "REL-01",
+      "title": "Supplied artifact cannot be uploaded as a first release",
+      "severity": "Blocker",
+      "confidence": "Confirmed",
+      "area": "Packaging and signing",
+      "evidence": "apk-manifest.txt shows debuggable=true and testOnly=true; apk-signature.txt shows Android Debug; input is an APK.",
+      "reproduction": "Run aapt dump xmltree and apksigner verify --verbose --print-certs on the supplied APK.",
+      "impact": "Play requires a release AAB for a new app, signed with the upload key. This APK also needs test-package install handling.",
+      "fix": "Build :app:bundleRelease using a dedicated upload key outside the repository. Enroll in Play App Signing.",
+      "effort": "Small",
+      "verification": "Validate the signed AAB with bundletool and jarsigner; inspect generated manifests for debug/test flags and compare the upload certificate to Console."
+    },
+    {
+      "id": "REL-02",
+      "title": "Supplied APK excludes ARM phones",
+      "severity": "High",
+      "confidence": "Confirmed",
+      "area": "Device compatibility",
+      "evidence": "apk-inventory.txt and apk-badging.txt show a single lib/x86_64/libandroidx.graphics.path.so; arm64-v8a absent.",
+      "reproduction": "List lib/ entries in the APK ZIP and inspect the native-code line in badging.",
+      "impact": "This artifact cannot install on ARM-only phones. The future AAB may contain additional ABIs; it must be checked separately.",
+      "fix": "Build an ordinary, non-device-filtered release bundle. Confirm AndroidX graphics-path is available for arm64-v8a and any intended ABI pairs.",
+      "effort": "Small",
+      "verification": "Inspect the AAB and generated ARM64 split and install through bundletool on an ARM64 phone."
+    },
+    {
+      "id": "REL-03",
+      "title": "Android build has no commit-backed artifact provenance",
+      "severity": "High",
+      "confidence": "Confirmed",
+      "area": "Source integrity",
+      "evidence": "tracked-android.txt is empty, android-status.txt shows untracked android/, and apk-inventory.txt shows differing hashes for the supplied intermediate and documented output APK.",
+      "reproduction": "Run git ls-files -- android and SHA-256 both APK paths; compare the documented hash in android/VALIDATION.md.",
+      "impact": "The reviewed source and earlier test runs cannot establish what shipped in this exact artifact. A changed module or an Android Studio device-specific build could explain the difference.",
+      "fix": "Before release, capture a clean source revision, locked build inputs and tool versions, commands, and hashes for the AAB and generated outputs.",
+      "effort": "Small",
+      "verification": "Check out that revision into a fresh directory, build the signed release, archive provenance and verify the hash of the artifact actually tested and submitted."
+    },
+    {
+      "id": "PRIV-01",
+      "title": "Required privacy policy is missing",
+      "severity": "High",
+      "confidence": "Confirmed",
+      "area": "Play policy and privacy",
+      "evidence": "The audit input supplies no public policy URL. SettingsScreen.kt:20–55 has document export/import and only a short local-use statement; local-review.txt found no policy surface. Health Content and Services requires a policy in-app and in Console.",
+      "reproduction": "Review SettingsScreen and the provided store inputs against Google's health policy.",
+      "impact": "Fitness history and check-ins are sensitive, even when processed locally. Play review requires a complete public policy and in-app access.",
+      "fix": "Publish a public non-geofenced policy and add its link or full text in Settings. Explain records, use, retention/deletion, platform backups, exports, and contact. Complete applicable health categories and Data safety.",
+      "effort": "Medium",
+      "verification": "Open the policy in the release app and from an unauthenticated browser; reconcile actual SDKs, document-provider exports and Console answers."
+    },
+    {
+      "id": "SIZE-01",
+      "title": "Release build configuration leaves code and resource shrinking off",
+      "severity": "Medium",
+      "confidence": "Confirmed",
+      "area": "Build optimization",
+      "evidence": "android/app/build.gradle.kts has no release optimization block. Uncompressed DEX for the supplied debug APK totals 60,679,944 bytes.",
+      "reproduction": "Inspect the android block and sum APK classes*.dex uncompressed sizes.",
+      "impact": "Increases size and may trigger the February 2027 25% thresholds if the actual release exceeds 10 MB DEX. Debug DEX does not establish the release threshold.",
+      "fix": "Enable R8 and resource shrinking; replace the extended icon dependency if measurements warrant; add only narrowly needed keep rules.",
+      "effort": "Medium",
+      "verification": "Measure release DEX and Play-reported percentages, check mapping, then smoke-test JSON import, workout history, recommendations and notifications on optimized APKs."
+    },
+    {
+      "id": "PRIV-02",
+      "title": "Backup guidance omits what happens at the selected export destination",
+      "severity": "Medium",
+      "confidence": "Confirmed",
+      "area": "Backup privacy",
+      "evidence": "SettingsScreen.kt:24–35 writes plaintext JSON and CSV to a document provider; line 55 says training stays on this device. TrainerModel.kt:75–77 exports full JSON or CSV.",
+      "reproduction": "Review both export callbacks and Settings copy; check the provider choice on a test device after rebuilding.",
+      "impact": "A user may choose a cloud-backed folder or forward an unencrypted file containing training data without understanding the destination's role.",
+      "fix": "Explain that exported files can leave the device and can be read by anyone who can access them. Preserve clear local vs exported data behavior.",
+      "effort": "Small",
+      "verification": "Export a synthetic backup to local and cloud-backed providers and confirm guidance appears before the picker."
+    },
+    {
+      "id": "UX-01",
+      "title": "Short rest notifications can arrive after the intended deadline",
+      "severity": "Medium",
+      "confidence": "Confirmed",
+      "area": "Timer behavior",
+      "evidence": "RestNotifications.kt:19–22 uses an inexact AlarmManager alarm, and android/README.md documents the delay and rescheduling limitation.",
+      "reproduction": "Inspect scheduling code and measure actual delivery under screen lock, idle and repeated timers on a phone. Delay was not measured here.",
+      "impact": "Users may miss the prompt to start the next set, especially with brief rest periods or under battery restrictions.",
+      "fix": "Explain notification timing in Settings and keep the countdown authoritative. Measure device timing before choosing any scheduling change.",
+      "effort": "Small",
+      "verification": "Compare visible timer and delivery for successive 30–120 second timers across foreground, lock screen, and idle with permission allowed and denied."
+    }
+  ]
+}

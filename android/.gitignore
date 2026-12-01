@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+.toolchain/
+local.properties
+**/build/
+*.jks
+*.keystore
+.idea/
+# The parent iOS repository ignores names called core (crash dumps).
+# Keep the JVM module and its Kotlin package directories in source control.
+!**/core/

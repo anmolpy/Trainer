@@ -2,7 +2,9 @@
 
 Personal native iPhone strength-training app in SwiftUI, with a Foundation-only core tested on Linux. No Trainer account, paywall or network connection is required for local use.
 
-**Status: development milestone, not a finished or iPhone-validated release.** The local app source is implemented; 25 Linux tests pass. Native cross-build is blocked by the missing Apple SDK. Signing/install/device validation and optional cloud sync remain incomplete. See [validation](docs/VALIDATION.md).
+**Status: development milestone, not a finished or iPhone-validated release.** The local app source is implemented; 38 Linux tests pass. Native compilation and unsigned IPA packaging pass with xtool 1.21.0, Swift 6.4 and the iOS 27 SDK. Signing/install/device validation and optional cloud sync remain incomplete. See [validation](docs/VALIDATION.md).
+
+Today and Workout now share an on-device suggested session with per-set learned targets, chronological evaluation against last-session targets, and saved prediction/results comparisons. No connection setup is required. See [local learning and its limitations](docs/LOCAL-LEARNING.md). The separate [Python backend](backend/README.md) is retained for future development.
 
 Implemented source includes four tabs, original selectable front/side/back muscle vectors and a list alternative, recovery explanations/check-ins, 26 offline exercises, routines/custom exercises, set logging/undo, autosaved drafts, deadline rest timers, substitutions/order/notes, history editing/deletion, weekly volume, exercise trends/records and validated JSON/CSV backup workflows.
 

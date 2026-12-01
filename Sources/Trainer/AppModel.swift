@@ -5,6 +5,7 @@ import UserNotifications
 
 @MainActor final class AppModel: ObservableObject {
     @Published private(set) var data = TrainerData()
+    @Published private(set) var nextSession: NextSession?
     @Published var error: String?
     @Published var saved = false
     @Published var loadFailed = false
@@ -13,15 +14,25 @@ import UserNotifications
         let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         store = LocalStore(url: folder.appendingPathComponent("Trainer/store-v1.json"))
         do { data = try store.load() } catch { self.error = "Your data could not be read. It has not been replaced. \(error.localizedDescription)"; loadFailed = true }
+        nextSession = NextSessionPlanner.make(data: data)
     }
     @discardableResult func edit(_ action: (inout TrainerData) throws -> Void) -> Bool {
         guard !loadFailed else { error = "Storage is locked because the saved file could not be read. Export the original file before recovery."; return false }
-        do { data = try store.transaction(data) { try action(&$0); $0.hasUserEdits = true }; saved = true; return true }
+        do { data = try store.transaction(data) { try action(&$0); $0.hasUserEdits = true }; saved = true; if data.active == nil { nextSession = NextSessionPlanner.make(data: data) }; return true }
         catch { self.error = error.localizedDescription; saved = false; return false }
     }
     func start(_ workout: Workout) {
         guard data.active == nil else { return }
         edit { $0.active = workout }
+    }
+    func refreshSuggestion() {
+        if data.active == nil { nextSession = NextSessionPlanner.make(data: data) }
+    }
+    func startSuggested() {
+        guard let nextSession else { return }
+        var workout = nextSession.workout
+        workout.startedAt = .now
+        start(workout)
     }
     func finish() {
         if edit({ try Sessions.finish(&$0) }) { cancelNotification() }
