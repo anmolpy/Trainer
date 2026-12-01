@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from typing import Annotated
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 import httpx
@@ -68,6 +69,10 @@ async def load(account):
     if not rows:
         raise HTTPException(409, 'Upload workout history before requesting suggestions')
     return History.model_validate(rows[0]['payload'])
+
+@app.get('/', include_in_schema=False)
+def root():
+    return RedirectResponse(url='/demo/')
 
 @app.get('/health')
 def health():
